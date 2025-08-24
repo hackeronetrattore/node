@@ -95,10 +95,10 @@ describe('process.loadEnvFile()', () => {
     assert.strictEqual(child.code, 1);
   });
 
-  it('loadEnvFile does not mutate --env-file output', async () => {
+  it('loadEnvFile overrides env vars loaded with --env-file', async () => {
     const code = `
       process.loadEnvFile(${JSON.stringify(basicValidEnvFilePath)});
-      require('assert')(process.env.BASIC === 'basic');
+      require('node:assert').strictEqual(process.env.BASIC, 'overriden');
     `.trim();
     const child = await common.spawnPromisified(
       process.execPath,
